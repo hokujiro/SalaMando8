@@ -1,0 +1,41 @@
+dialog:has(#folderBox),dialog:has(#fileDelivery){width:min(820px,96%);padding:24px}
+.folderHeader,.folderActions,.folderInput,.recipeGrid{display:flex;align-items:center;gap:12px}
+.folderHeader{padding:12px 14px;background:#f4f3fc;border-radius:12px;margin:12px 0}
+.folderHeader>span{display:grid;place-items:center;width:34px;height:34px;background:#e6e1ff;color:#6044c6;border-radius:10px}
+.folderInput{margin:12px 0 8px}#folderPath{width:100%;font:13px ui-monospace,monospace}
+#folderBox .miniTitle{margin:20px 0 8px;justify-content:space-between}
+.grantGrid{border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:37vh;margin-bottom:8px}
+.grantRow{display:grid;grid-template-columns:minmax(155px,2.4fr) repeat(6,minmax(45px,1fr));align-items:center;min-height:56px;padding:0 12px;font-size:13px}
+.grantRow+.grantRow{border-top:1px solid #e8e8f0}.grantRow .avatar{width:30px;height:30px}
+.grantRow .grow{font-weight:600}.grantRow small{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grantHead{position:sticky;top:0;background:#f7f7fc;min-height:38px;color:#625f7d;font-size:12px}
+.grantHead span{text-align:center}.grantRow.focusAgent{background:#f5f3ff}
+.grantRow label{margin:0;cursor:pointer;min-height:52px;place-items:center}.grantRow input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.grantRow label span{display:none}.folderActions{justify-content:flex-end;position:sticky;bottom:-24px;background:white;padding:10px 0;margin-top:8px!important}
+#recipes{margin-top:16px;background:#f6f6fb;padding:12px;border-radius:12px}#recipes summary{color:#5640b1;font-weight:600}
+#recipes small{margin-top:8px}.recipeGrid label{flex:1;min-width:0}.recipeGrid textarea{font:13px ui-monospace,monospace}.exampleRecipes{flex-wrap:wrap;gap:4px}
+.exampleRecipes button{font-size:12px;color:#5943b9;padding:5px 8px}
+#folderError,#fileDelivery [role=alert],.folderWarning{color:#ad3345;font-size:14px}
+.workspaceLaunch{padding:12px;border-radius:12px;background:#f5f4fc;margin:12px 0}
+.workspaceLaunch label{margin:0}#accessPreview small{margin-top:6px}#toolCap:not([hidden]){display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+#toolCap select{padding:6px 12px}.workspaceButton{display:flex;align-items:center;gap:8px;background:none;color:#6451bf;padding:6px 0;text-align:left;font-size:13px}
+.workspaceButton svg{flex:none}
+.toolLog,.changeFile{background:#f6f6fb;padding:10px 12px;margin:8px 0;border-radius:10px}
+.toolLog summary,.changeFile summary{font-weight:550;color:#5646a2}
+.failedTool summary{color:#ad3345}
+.toolLog pre,.changeFile pre{max-height:32vh;overflow:auto;font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.changeFile pre{background:#fff;padding:10px;border-radius:8px}.plusLine{background:#e2f7ef;color:#116447}.minusLine{background:#ffe5e8;color:#963941}
+.reviewFiles{margin:6px 4px 6px 0}
+@media(max-width:740px){
+ dialog:has(#folderBox),dialog:has(#fileDelivery){padding:15px}
+ .grantRow{grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:4px}
+ .grantRow>.row{grid-column:span 3;margin-bottom:4px}
+ .grantHead{display:none}.grantRow label{display:flex;flex-direction:column;justify-content:center;min-height:52px;font-weight:450;font-size:12px;gap:1px}
+ .grantRow label span{display:inline}.grantGrid{max-height:39vh}
+ .recipeGrid{display:block}.folderActions{bottom:-15px}.folderInput{align-items:stretch}
+ .folderInput .grow{flex-basis:100%}.folderInput button{width:100%}.folderActions button{font-size:13px}
+}
+.runOptions.soloBudget:not([hidden]){display:block}
+.runOptions.soloBudget label:not(:last-child){display:none}
+.runOptions.soloBudget label:last-child{flex-direction:row;align-items:center}
+.runOptions.soloBudget input{max-width:85px}

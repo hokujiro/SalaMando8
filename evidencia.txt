@@ -1,0 +1,7 @@
+OK SIMULACIÓN · Equipo → IRIS, dos skills, edición individual, exportación, recarga, aislamiento de homónimos, Tommy global confirmado, inicio y fin, dos raíces OPFS con relectura sin escritura, CLI comprobó JSON exacto
+OK Chromium 131.0.6778.0 file:// | móvil, intercambio manual, encargo, Markdown, alta, edición, recarga y separación
+OK SIMULACIÓN 131.0.6778.0 Abrir.command, Host, Origin, token, 5 clics/5 POST, error, historial opcional, aislamiento y recarga
+OK SIMULACIÓN · Abrir.command, chat único, IRIS → Equipo → LENTE, traspaso revisado, decisión en línea, cambio en vuelo v1→v2, CLI verificó directriz y contexto vacío, recarga, rechazo y separación
+OK Abrir.command · organigrama de tres niveles, exportación, chat IRIS, rol y proyecto, 375 px, recarga, Brisa aislada, ciclo, responsable inválido o ausente y edición
+OK Chromium OPFS real en perfil efímero, selector simulado · dos carpetas, Unicode BOM CRLF, guardado y creación, IndexedDB, conflictos de edición y creación, permiso denegado simulado, desvincular y descarga sin API
+OK SIMULACIÓN · Tommy único y legado sin duplicación, homónimo aislado, contexto por destino, encargo desde Brisa a IRIS de otro proyecto, Equipo y @ por ID, editor por proyecto, registro voluntario sin texto privado

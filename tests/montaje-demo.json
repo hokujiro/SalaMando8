@@ -1,0 +1,209 @@
+{
+  "bpm": 120,
+  "bajo": [
+    0,
+    5,
+    7,
+    3
+  ],
+  "colorCamiseta": "#e22023",
+  "espacios": [
+    {
+      "nombre": "SOLDADORES MANUEL",
+      "tipo": "calle",
+      "color": "#1356a4",
+      "fondo": "#fff4dd",
+      "lema": "Hecho en el barrio",
+      "productos": []
+    },
+    {
+      "nombre": "SOLDADORES MANUEL",
+      "tipo": "taller",
+      "color": "#134aaa",
+      "fondo": "#fff4dd",
+      "lema": "Mesas y sillas · A medida",
+      "productos": []
+    },
+    {
+      "nombre": "QUESERÍA TERUEL",
+      "tipo": "calle",
+      "color": "#c32228",
+      "fondo": "#fff4dd",
+      "lema": "Hecho en el barrio",
+      "productos": [
+        {
+          "nombre": "Oveja",
+          "precio": "17,90 €/kg"
+        },
+        {
+          "nombre": "Curado",
+          "precio": "18,90 €/kg"
+        },
+        {
+          "nombre": "Trufado",
+          "precio": "19,90 €/kg"
+        },
+        {
+          "nombre": "Cabra",
+          "precio": "20,90 €/kg"
+        },
+        {
+          "nombre": "Añejo",
+          "precio": "21,90 €/kg"
+        },
+        {
+          "nombre": "Mezcla",
+          "precio": "22,90 €/kg"
+        }
+      ]
+    },
+    {
+      "nombre": "QUESERÍA TERUEL",
+      "tipo": "queseria",
+      "color": "#c32228",
+      "fondo": "#fff4dd",
+      "lema": "Corte al gusto",
+      "productos": [
+        {
+          "nombre": "Oveja",
+          "precio": "17,90 €/kg"
+        },
+        {
+          "nombre": "Curado",
+          "precio": "18,90 €/kg"
+        },
+        {
+          "nombre": "Trufado",
+          "precio": "19,90 €/kg"
+        },
+        {
+          "nombre": "Cabra",
+          "precio": "20,90 €/kg"
+        },
+        {
+          "nombre": "Añejo",
+          "precio": "21,90 €/kg"
+        },
+        {
+          "nombre": "Mezcla",
+          "precio": "22,90 €/kg"
+        }
+      ]
+    },
+    {
+      "nombre": "QUESERÍA TERUEL",
+      "tipo": "rotulo",
+      "color": "#c32228",
+      "fondo": "#fff4dd",
+      "lema": "Hecho en el barrio",
+      "productos": [
+        {
+          "nombre": "Oveja",
+          "precio": "17,90 €/kg"
+        },
+        {
+          "nombre": "Curado",
+          "precio": "18,90 €/kg"
+        },
+        {
+          "nombre": "Trufado",
+          "precio": "19,90 €/kg"
+        },
+        {
+          "nombre": "Cabra",
+          "precio": "20,90 €/kg"
+        },
+        {
+          "nombre": "Añejo",
+          "precio": "21,90 €/kg"
+        },
+        {
+          "nombre": "Mezcla",
+          "precio": "22,90 €/kg"
+        }
+      ]
+    }
+  ],
+  "planos": [
+    {
+      "espacio": 0,
+      "vista": "frente",
+      "movimiento": "fija",
+      "pulsos": 3,
+      "bailarin": "normal",
+      "voz": "Soldadores Manuel"
+    },
+    {
+      "espacio": 1,
+      "vista": "general",
+      "movimiento": "orbita",
+      "pulsos": 2,
+      "bailarin": "ninguno",
+      "voz": ""
+    },
+    {
+      "espacio": 1,
+      "vista": "producto",
+      "movimiento": "orbita",
+      "pulsos": 2,
+      "bailarin": "ninguno",
+      "voz": "Hierro y acero"
+    },
+    {
+      "espacio": 0,
+      "vista": "baile",
+      "movimiento": "fija",
+      "pulsos": 2,
+      "bailarin": "normal",
+      "voz": ""
+    },
+    {
+      "espacio": 2,
+      "vista": "baile",
+      "movimiento": "fija",
+      "pulsos": 2,
+      "bailarin": "normal",
+      "voz": "Quesería Teruel"
+    },
+    {
+      "espacio": 2,
+      "vista": "frente",
+      "movimiento": "alejar",
+      "pulsos": 3,
+      "bailarin": "normal",
+      "voz": ""
+    },
+    {
+      "espacio": 3,
+      "vista": "alto",
+      "movimiento": "orbita",
+      "pulsos": 2,
+      "bailarin": "ninguno",
+      "voz": ""
+    },
+    {
+      "espacio": 3,
+      "vista": "producto",
+      "movimiento": "barrido",
+      "pulsos": 3,
+      "bailarin": "ninguno",
+      "voz": "¡Ahora, queso!"
+    },
+    {
+      "espacio": 3,
+      "vista": "producto",
+      "movimiento": "orbita",
+      "pulsos": 3,
+      "bailarin": "mini",
+      "voz": ""
+    },
+    {
+      "espacio": 4,
+      "vista": "frente",
+      "movimiento": "fija",
+      "pulsos": 2,
+      "bailarin": "ninguno",
+      "voz": ""
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+.sala/
+__pycache__/
+.rust-local/
+target/
+Sala.app/
+.DS_Store
+*.tmp

@@ -1,0 +1,18 @@
+[package]
+name = "sala"
+version = "0.6.1"
+edition = "2021"
+
+[dependencies]
+tiny_http = "0.12"
+serde_json = { version = "1", features = ["raw_value"] }
+ctrlc = {version = "3", features = ["termination"]}
+getrandom = "0.3"
+tao = "0.34"
+wry = "0.53"
+
+[profile.release]
+strip = true
+
+[build-dependencies]
+cc = "1"

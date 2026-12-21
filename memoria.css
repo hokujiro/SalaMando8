@@ -1,0 +1,75 @@
+dialog:has(#memoryHub){width:min(790px,96vw);padding:22px;max-height:94dvh}
+#memoryHub{display:flex;flex-direction:column;min-height:0}
+.memoryIntro,.memoryScopes,.memoryWho,.memoryActions,.memoryActions div,.memoryMeta,.memoryBadges,.memoryBadges span,#newMemory,.memoryReturn,.memoryStatus,.memoryReceipt button,.stepLog .inline,.memorySource{display:flex;align-items:center;gap:8px}
+.memoryIntro{background:#f3f1fc;border:1px solid #e8e4fa;padding:14px;border-radius:14px;margin:6px 0 16px;gap:12px}
+.memoryIntro>div:first-child{padding:10px;border-radius:12px;background:white;color:var(--accent);box-shadow:0 2px 6px #5241900b}
+.memoryIntro b{color:#413373}
+.memoryIntro small{margin-top:2px;color:#686387;max-width:435px}
+#newMemory{font-size:13px;white-space:nowrap;gap:5px}
+.memoryScopes{gap:4px;padding-bottom:12px;flex-wrap:wrap}
+.memoryScopes button,.memoryReturn button{color:#6b6d84;font-size:13px;padding:7px 12px}
+.memoryScopes [aria-pressed=true]{background:#eeeafd;color:#563ac1;font-weight:600}
+.memoryFields,.memColumns{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:9px}
+.memoryFields div{position:relative}
+.memoryFields svg{position:absolute;top:50%;left:10px;transform:translateY(-50%);color:var(--muted)}
+.memoryFields input,.memoryFields select{width:100%;font-size:13px;padding:9px;border-color:#e1e2eb}
+#memoryQuery{padding-left:32px}
+.memoryMeta{justify-content:space-between;color:#77798e;font-size:12px;margin:7px 0}
+.memoryMeta button,#memoryPages button{color:var(--accent);padding:5px 8px;font-size:12px}
+#memoryList{overflow:auto;max-height:calc(94dvh - 350px);min-height:120px;overscroll-behavior:contain}
+.memoryCard{border:1px solid var(--border);border-radius:14px;padding:14px 16px 9px;margin-bottom:10px;font-size:14px;box-shadow:0 2px 6px #28223b04}
+.memoryWho .avatar{width:34px;height:34px;border-radius:11px}
+.memoryWho b{font-size:13px;font-weight:600}
+.memoryWho small{font-size:11px}
+.memoryBadges{gap:6px;flex-wrap:wrap;justify-content:end}
+.memoryBadges span{font-size:11px;padding:4px 8px;border-radius:7px;font-weight:550;gap:4px;background:#f3f4f8;color:#60657b}
+.memoryBadges .kind{background:#f1eeff;color:#674ac4}
+.memoryBadges .sharedNote{color:#0a715f;background:#e4f7f1}
+.memoryBadges .fixedNote{color:#925817;background:#fff2dc}
+.memoryCard strong{display:block;font-weight:600;font-size:15px;margin-top:12px}
+.memoryCard p{color:#404458;white-space:pre-wrap;line-height:1.56;margin:9px 0 12px}
+.memoryCard strong+p{margin-top:4px}
+.memoryActions{border-top:1px solid #efeff5;justify-content:space-between;flex-wrap:wrap;padding-top:6px;gap:4px}
+.memoryActions div{gap:1px;flex-wrap:wrap}
+.memoryActions button,.memoryOptions button,.memoryReceipt button,.stepLog .inline{color:var(--accent);font-size:12px;padding:6px 8px}
+.memoryActions .memorySource{padding-left:0;gap:5px;color:#666a84}
+.memoryActions [data-action=delete],#memoryError,#memoryEdit [role=alert]{color:#b5404a}
+.memoryEmpty{text-align:center;background:#fafafe;padding:33px 16px;border:1px dashed #dcd9eb;border-radius:14px}
+.memoryEmpty svg{margin:0 auto 10px;color:#9481e4}
+.memoryEmpty small{max-width:370px;margin:6px auto}
+#memoryPages{display:flex;justify-content:center;gap:12px}
+.memColumns{grid-template-columns:1fr 1fr}
+.memColumns label{min-width:0}
+#memoryEdit textarea{min-height:110px}
+#memoryEdit .check{margin:5px 0}
+.memoryOptions{margin:10px 0;border-radius:12px;padding:12px;background:#f6f5fc}
+.memoryOptions label{display:flex;align-items:center;justify-content:space-between;margin:0;gap:6px}
+.memoryOptions select{max-width:53%;padding:7px;font-size:13px}
+.memoryOptions summary{font-size:12px;margin-top:7px;font-weight:550}
+.memoryOptions small,.memoryOptions details label,.memoryOptions button{margin-top:7px}
+.memoryOptions button{background:#eae5ff}
+#memoryPreview{font-size:12px;max-height:210px;overflow:auto}
+#memoryPreview b{display:block;margin:10px 0 3px}
+#memoryPreview p{margin:4px 0;white-space:pre-wrap}
+.memoryStatus{margin:8px 0;color:#6b5b95}
+.memoryReceipt{margin:-10px 0 18px 51px}
+.stepLog .inline{display:inline-flex}
+@media(max-width:600px){
+ dialog:has(#memoryHub){padding:14px}
+ .memoryIntro{padding:10px;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+ .memoryIntro>div:first-child{display:none}
+ .memoryIntro .grow{flex-basis:100%}
+ #newMemory{margin-top:4px;font-size:12px;padding:7px 10px}
+ .memoryScopes{gap:2px;justify-content:space-between;padding-bottom:8px}
+ .memoryScopes button{padding:6px;font-size:12px}
+ .memoryFields{grid-template-columns:1fr 1fr;gap:6px}
+ .memoryFields>div{grid-column:span 2}
+ .memoryWho{flex-wrap:wrap}
+ .memoryBadges{width:100%;justify-content:start}
+ .memoryCard{padding:12px 10px}
+ .memoryActions div{width:100%;justify-content:space-between}
+ .memoryActions button{font-size:11px;padding:6px 3px}
+ .memoryReturn{flex-wrap:wrap}
+ .memoryReceipt{margin-left:40px}
+ #memoryList{max-height:calc(94dvh - 405px)}
+}

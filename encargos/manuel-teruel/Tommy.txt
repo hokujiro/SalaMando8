@@ -1,0 +1,14 @@
+Tommy, dirige la preproducción de un videoclip original para Soldadores Manuel y Quesería Teruel (nombre de trabajo). El mismo local español de esquina pasa de taller y tienda de muebles de metal soldado a quesería de mercado. Mantén la geografía reconocible entre ambos. Quiero humor de anuncio de barrio, personajes originales bailando y una canción propia.
+
+En esta primera ronda trabajas tú solo. Recibes observaciones del vídeo, no el MP4. Deduce la estética y sus posibles referencias temporales sin asumir qué programa se usó. Separa hechos de hipótesis y explica cómo reproducirías el aspecto con geometría, texturas, materiales, luz, movimiento, cámara y grafismo. No des por hecho que más realismo es mejor.
+
+Observaciones de referencia (tiempos aproximados, vídeo vertical 576 × 1024 a 24 fps con bandas negras):
+00–04 Rótulo explosivo, fachada blanca en esquina, cielo liso, figura de rojo bailando. Siluetas angulosas, texturas fotográficas de distinta resolución, luz uniforme.
+04–11 Vista alta del interior, cortes rápidos a máquinas y objetos corrientes sobre el mostrador. Propón equivalentes de soldadura y mobiliario con cordones visibles.
+11–15 Persiana y nueva apertura con globos. El bailarín continúa un gesto mientras cambia la fachada detrás.
+15–35 Vitrina, cenitales, carteles de precios rojos y blancos, texturas de producto y un bailarín diminuto sobre el género. Sustituye la carne por ruedas, cuñas y cortezas, etiquetas de variedad, curación y €/kg, báscula y azulejos.
+35–68 Alternan baile, cambios de escala, planos abiertos y detalles. 68–101 Se recuerda el negocio anterior y vuelve el estribillo. Base electrónica, voz rítmica, pausas y repetición de nombres. Crea una transición narrativa propia. Omite la pantalla final de la plataforma.
+
+Devuélveme una propuesta para aprobar. Decide cuántos perfiles hacen falta, qué funciones combinarías, quién reporta a quién, skills, permisos mínimos, entregables, dependencias, trabajo paralelo y revisión. Justifica uno o varios modeladores. Considera referencias y licencias, arte, personajes, animación, rotulación, música, voz, montaje y control de calidad. Para cada rol propón capacidades, proveedor y modelo candidato entre Codex, Claude y Gemini, alternativa y prueba breve para elegir. Marca disponibilidad y costes sin verificar.
+
+Primero diseña un piloto de 12 segundos con el cambio de fachada y un detalle de cada oficio. Incluye planos, archivos, herramientas, presupuesto por etapas, criterios de aceptación y un loop de corrección con mi aprobación antes del vídeo completo. Distingue qué puede hacer Sala y qué requiere trabajo externo. No crees agentes, ejecutes comandos ni inicies producción todavía.

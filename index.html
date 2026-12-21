@@ -1,0 +1,690 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://i.pinimg.com; media-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<title>Sala de Mando</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202e32;background:#f4f5f1;font:15px/1.45 system-ui,Arial,sans-serif}body,main,aside,article{display:flex;flex-direction:column;min-height:0}body{height:100dvh}header,nav,footer,.row{display:flex;align-items:center;gap:10px}header{background:#123d39;color:white;padding:14px 3%}header strong{margin-right:auto;letter-spacing:-.4px;font-size:19px}header select{appearance:none;line-height:42px;height:42px;padding:0 6px;max-width:38%;background:#23544e;color:white;border:0}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #dae2de;background:white;padding:10px 13px;border-radius:12px;min-width:0}button{cursor:pointer;font-weight:550;border:none}button:hover{filter:brightness(.94)}.primary{background:#087565;color:white}nav{background:white;padding:6px 3%;border-bottom:1px solid #dde4de}nav button{color:#546664}nav .on,.selected{background:#dcf2ea;color:#075b50}small{display:block;color:#596e6b;font-size:13px;font-weight:400}.grow{flex:1;min-width:0}main{flex:1;overflow:auto}section{display:flex;flex:1;min-height:0}aside{width:320px;background:white;padding:12px;overflow:auto;border-right:1px solid #dde4de}aside button{flex-shrink:0;text-align:left}i{font-style:normal;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#e2e8fc;color:#374873;font-weight:650;flex:none}aside button:nth-child(3n) i{background:#ffead3;color:#844c21}aside button:nth-child(3n+1) i{background:#e2f0cf;color:#436228}article{flex:1;min-width:0;background:radial-gradient(#dbe4dc .8px,transparent 1px) 0 0/19px 19px,#eff3ed}article>.row,footer{background:white;padding:15px 4%}footer textarea{resize:none;height:48px}#log{flex:1;overflow:auto;padding:20px 5%}.bubble{background:#cff2df;padding:12px 16px;border-radius:16px 16px 3px 16px;margin:12px 0 12px auto;width:fit-content;max-width:83%;box-shadow:0 1px 3px #18312a15;white-space:pre-wrap}.bubble small{text-align:right;margin-top:6px}.external{background:white;margin-left:0;margin-right:auto}.page{width:min(830px,96%);margin:18px auto;padding:10px}.card{background:white;border-radius:16px;padding:16px;margin:10px 0}.branch{border-left:2px solid #ccdcd5;margin-left:14px;padding-left:14px}dialog{border:none;border-radius:22px;width:min(460px,94%);color:inherit}dialog::backdrop{background:#122c2a77}label{display:grid;gap:4px;margin:12px 0}h2,h3{margin:6px 0 12px}pre{white-space:pre-wrap;font:inherit}body{overflow-wrap:anywhere}.back{display:none}.note{text-align:center;background:#fff9;padding:9px;border-radius:12px;width:fit-content;margin:6px auto}button.row{width:100%;text-align:left}
+@media(max-width:700px){header strong{font-size:15px}header{gap:4px}nav{justify-content:space-between;gap:0}nav button{padding:9px 5px;font-size:14px}aside{width:100%}article,.open aside{display:none}.open article,.back{display:flex}.branch{padding-left:6px;margin-left:5px}.card{padding:10px}.row{gap:6px}article>.row{padding:10px 5px}input,textarea,select{font-size:16px}}
+nav{flex-wrap:wrap;gap:2px}.badge{color:#096555;background:#dcf2ea;border-radius:22px;padding:6px 10px;font-size:13px}.work{display:block;width:100%;text-align:left;background:#f2f6f5;border-radius:10px;padding:12px;margin:10px 0;font-weight:400}.vote{padding:24px;border:1px solid #dce5de}.vote h3{margin-top:18px;font-size:21px}.actions{display:flex;flex-wrap:wrap;margin-top:16px}.actions button{border:1px solid #dae2de;margin:3px}nav button.on{background:#123d39;color:white}
+@media(max-width:700px){article>.row{flex-wrap:wrap}article>.row button{padding:7px;font-size:13px}.vote{padding:12px}nav button{font-size:13px;padding:6px}nav{justify-content:center}nav,header{flex-shrink:0}}
+aside h3{padding:8px 12px}aside button:first-of-type i{background:#087565;color:white}#log{padding:14px 5%}.shared,.vote{max-width:610px;border-radius:4px 18px 18px 18px;padding:15px 19px;box-shadow:0 2px 4px #163d3410}.shared{border-left:4px solid #70b6a5}.shared button,.bubble button,.actions button{font-size:14px;padding:7px 10px}.shared button:not(.primary),.bubble button{color:#086558;background:#eff7f4;margin:5px 2px}.shared pre{margin:6px 0}.vote h3{margin:10px 0 4px;font-size:18px}.vote p{margin:4px 0 10px}.actions{margin-top:8px}.pinned{background:#fcfdfb;border-top:1px solid #e4eee8;max-height:24vh;overflow:auto;padding:5px 4%}.task{width:100%;text-align:left;padding:5px;background:none}.task b,summary{color:#087565}summary{font-size:13px;cursor:pointer}.note{margin:0 auto 12px}.work{cursor:auto}button.work{cursor:pointer}footer{padding:10px 3%}article>.row{padding:12px 4%}article>.row,footer{flex-shrink:0}
+@media(max-width:700px){#log{padding:10px}.shared,.vote{padding:12px}.actions button{font-size:12px;padding:6px}article>.row{flex-wrap:nowrap}footer button{padding:9px}}
+dialog:has(#org){width:min(570px,96%);padding:20px;max-height:94dvh}#org{display:flex;flex-direction:column;gap:4px;margin:14px 0}.member{display:flex;align-items:center;text-align:left;font-weight:400;gap:12px;background:#f3f7f5;padding:7px 12px;border-left:3px solid #a3cfc4;border-radius:4px 12px 12px 4px}.member span{color:#087565;font-size:21px}.member i{background:#deeee7;color:#126b59;width:36px;height:36px}.identity strong{font-size:18px}.identity div{font-weight:550;color:#126b59;font-size:14px}.roster{background:#e4f3ed;color:#075b50}.narrow{display:none}
+@media(max-width:700px){.wide{display:none}.narrow{display:block}.identity div,.identity small{font-size:12px}.identity strong{font-size:16px}.member{font-size:14px;padding:7px;gap:7px}dialog:has(#org){padding:12px}.roster{white-space:nowrap}article>.row{padding:8px 4px;max-height:36dvh;overflow:auto}article>.row i{display:none}}
+.projectTag{display:block;color:#006155;font-size:13px;font-weight:700;margin-bottom:4px}.destination{display:flex;align-items:center;flex-wrap:wrap;font-weight:400;margin:3px 0;color:#374946}.destination select{max-width:240px;padding:4px 8px}.tools{display:grid;gap:4px}.tools button{font-size:13px;padding:6px 10px}.mention{color:#086558}.shared p{margin:6px 0}.identity{min-width:0}
+@media(max-width:700px){.destination select{max-width:100%}.tools{max-width:105px}.tools .roster{white-space:normal}.identity{overflow-wrap:anywhere}article>.row .tools button{font-size:12px;padding:5px}}
+dialog:has(#skills){width:min(680px,95vw);padding:22px}dialog:has(#skills) .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.fields label{min-width:0}#skills details,#previewProfile{margin:12px 0;background:#f3f7f5;padding:12px;border-radius:12px}#skills summary,#previewProfile summary{font-size:15px;font-weight:600}.check{display:block;padding:4px;margin:5px 0}.check input{accent-color:#087565}.fields+label{margin:2px 0}#skills textarea{font-family:monospace}#skills button{font-size:13px}
+</style>
+<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="carpeta.css">
+<link rel="stylesheet" href="organigrama.css">
+<link rel="stylesheet" href="procesos.css">
+<link rel="stylesheet" href="memoria.css">
+<link rel="stylesheet" href="consumo.css">
+<link rel="stylesheet" href="estudio.css">
+<link rel="stylesheet" href="produccion.css">
+<script>let boot='BOOT_TOKEN'</script>
+<script src="archivo.js"></script>
+<header><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke-width="5.6" stroke-linecap="round"><path stroke="#bca9ff" d="M5 18v7"/><path stroke="#9475ff" d="M13 8v17"/><path stroke="#7856fa" d="M21 13v12"/><path stroke="#b39bff" d="M29 5v8"/></svg>Sala de Mando</strong><div class="switcher"><span id="projectIcon"></span><select id="projects" aria-label="Empresa"></select><span class="down">⌄</span></div><button title="Crear proyecto" class="primary" onclick="company()" aria-label="Nueva empresa">＋</button></header>
+<main></main><dialog><form></form></dialog>
+<script>
+const $=s=>document.querySelector(s), esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),uid=()=>crypto.randomUUID()
+const states=['En cola','En curso','Bloqueado','Hecho'],choices=['Por evaluar','Mantener','Fusionar','Activar cuando toque']
+const prefix='sala-v1-',projects=$('#projects'),modal=$('dialog'),form=$('form')
+let catalog=JSON.parse(archiveRead(prefix+'list')||'[]'),id,p,current,tab,opened,version
+// Las ejecuciones nuevas conservan aquí solo el enlace al registro de SQLite.
+const runHistory=new Map()
+function storageJSON(v){return JSON.stringify(v,function(k,item){return k==='events'&&this.persistent?[]:item})}
+function write(k,v){try{archiveWrite(k,storageJSON(v))}catch(e){alert(e.message||'No se pudo guardar. Comprueba el espacio disponible.');location.reload();throw e}}
+const TOMMY=Object.freeze({name:'Tommy Tomato',role:'Coordinación global',identity:'sala:tommy',boss:'0',status:'Activo'})
+const primary=q=>q.people.findIndex(a=>a.identity===TOMMY.identity)
+const globalChat=()=>current===primary(p)
+function hydrate(raw,key){
+ const q=JSON.parse(raw)
+ q.rooms??=[];q.runs??=[];q.posts??=[];q.votes??=[];q.channel??=[];q.updates??=[];q.flows??=[]
+ for(const r of q.runs)if(r.persistent&&runHistory.has(r.key))r.events=runHistory.get(r.key)
+ let i=primary(q)
+ if(i<0){
+  // Solo el puesto reservado por las versiones 1–6. Nunca buscar por nombre.
+  const old=q.people[1]
+  if(old?.name==='Tommy Tomato')i=1
+  else i=q.people.push({messages:[],draft:''})-1
+ }
+ const slot=q.people[i]
+ const {name,role,status,boss,identity,...context}=slot
+ if(!identity&&name&&!context.legacy)context.legacy={name,role,status,boss}
+ q.people[i]=Object.assign(Object.create(TOMMY),context)
+ Object.defineProperty(q.people[i],'toJSON',{value(){return {...this,identity:TOMMY.identity}}})
+ q.people.forEach((a,n)=>{a.memberId=n===i?TOMMY.identity:key+':'+n})
+ return q
+}
+function target(key){
+ if(running||!catalog.some(c=>c.key===key))return
+ load(key);chat(primary(p))
+}
+function selector(){
+ return '<label class="destination">Proyecto de este encargo<select aria-label="Proyecto de este encargo" onchange="target(this.value)" '+(running?'disabled':'')+'>'+catalog.map(c=>'<option value="'+esc(c.key)+'" '+(id===c.key?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select></label>'
+}
+function badge(c){
+ return '<span class="projectTag">'+esc(c.name)+'</span>'
+}
+function globalMessages(push){
+ catalog.forEach((c,n)=>{
+  if(p.projectOnly&&c.key!==id)return
+  const raw=archiveRead(prefix+c.key)
+  if(!raw)return
+  const here=c.key===id,q=here?p:hydrate(raw,c.key),a=q.people[primary(q)]
+  a.messages.forEach((m,i)=>{
+   const tag=badge(c)
+   if(here)push(m,bubble(m,i,tag))
+   else{
+    const stale=m.provider&&(m.stale||(m.rev||0)!==(a.orders?.length||0))
+    const kind=m.error?'Error':m.order?'Directriz':m.provider?(m.body.startsWith('SIMULACIÓN')?'Simulación':providerName(m))+(stale?' · Respuesta anterior':''):m.external?'Manual':'Pilar'
+    push(m,'<div class="bubble '+(m.external?'external':'')+'">'+tag+esc(m.body)+'<small>'+esc(m.time)+' · '+kind+'</small><button '+(running?'disabled':'')+' onclick="target(catalog['+n+'].key)">Continuar en '+esc(c.name)+'</button></div>')
+   }
+  })
+  q.jobs.forEach((j,k)=>{
+   if(!j.viaTommy&&+j.owner!==primary(q))return
+   push(j,'<div class="card shared">'+badge(c)+'<b>E'+(k+1)+' · '+esc(j.title)+'</b><small>'+esc(phase(j.state))+' · '+esc(q.people[j.owner].name)+'</small><button '+(running?'disabled':'')+' onclick="target(catalog['+n+'].key);chat('+Number(j.owner)+')">Abrir chat del responsable</button></div>')
+  })
+ })
+}
+function memberIndex(member){return p.people.findIndex(a=>a.memberId===member)}
+function mention(member){
+ const i=memberIndex(member)
+ return i<0?'Sin responsable':'<button class="mention" onclick="chat('+i+')">@'+nameOf(i)+'</button>'
+}
+function memberOptions(){
+ return members().map(([i,label])=>[p.people[i].memberId,'@'+label+' · #'+(i+1)])
+}
+function publicMessage(){
+ if(!p.jobs.length){alert('Crea un encargo para vincular el avance. Se conserva el borrador.');job();return}
+ const initial=p.teamDraft||''
+ edit('Publicar en '+projectName(),jobField()+field('Emisor declarado · manual','from',0,members())+field('Mencionar a','recipient','',memberOptions())+field('Mensaje o avance','body',initial,null,true),d=>{
+  const from=+d.from
+  if(from===memberIndex(d.recipient)){alert('Selecciona a otra persona.');return false}
+  p.updates.push({from:p.people[from].memberId,to:d.recipient,job:+d.job,body:d.body,state:p.jobs[d.job].state,at:Date.now(),time:stamp(),kind:'Manual'})
+  p.teamDraft='';save();view()
+ })
+ const f=form.elements
+ function choose(){
+  const i=+f.from.value,receiver=parentOf(i)??primary(p)
+  f.recipient.value=p.people[receiver].memberId
+ }
+ f.from.onchange=choose
+ f.job.onchange=()=>{const owner=p.jobs[f.job.value].owner;f.from.value=present(owner)?owner:0;choose()}
+ choose()
+}
+function updateCard(u){
+ const i=memberIndex(u.from)
+ return '<div class="card shared"><small>'+esc(u.kind)+' · '+esc(u.time)+'</small><div>'+(i<0?'Perfil anterior':go(i))+' → '+mention(u.to)+'</div><strong>'+(u.job==null?'Consulta sin encargo':task(u.job))+'</strong><p>'+esc(u.body)+'</p><small>'+esc(phase(u.state))+'</small></div>'
+}
+function consent(i){
+ const parent=parentOf(i)
+ if(parent===null)return ''
+ const jobs=p.jobs.map((j,k)=>[j,k]).filter(([j])=>+j.owner===i)
+ return '<label style="display:block"><input type="checkbox" id="publishState"> Registrar inicio y resultado en Equipo · '+esc(projectName())+' para @'+nameOf(parent)+' (solo estado y duración)</label><select id="publicJob" aria-label="Encargo público"><option value="">Sin encargo</option>'+jobs.map(([j,k])=>'<option value="'+k+'">'+task(k)+'</option>').join('')+'</select>'
+}
+function startEvent(i){
+ if(!$('#publishState')?.checked)return null
+ const v=$('#publicJob').value
+ const entry={from:p.people[i].memberId,to:p.people[parentOf(i)].memberId,job:v===''?null:+v,kind:'Sala · Solicitud',body:'Consulta enviada desde Sala',state:'Inicio registrado',time:stamp(),at:Date.now()}
+ p.updates.push(entry)
+ return entry
+}
+function finishEvent(entry,error,answer){
+ if(!entry)return
+ const duration=((Date.now()-entry.at)/1000).toFixed(2)
+ p.updates.push({...entry,at:Date.now(),time:stamp(),kind:answer?.startsWith('SIMULACIÓN')?'Simulación · CLI':'Sala · Resultado',body:error?'No se confirmó una respuesta':'Respuesta recibida en el chat privado',state:(error?'Sin confirmar':'Finalizada')+' · '+duration+' s'})
+}
+
+function create(name,demo=false,idea='',lead='',engine='codex',template=null){
+ const people=[['Pilar','Dirección creativa'],['',''],...demo?[['LUZ','Experiencia de usuario'],['CLAQUETA','Rodaje'],['LENTE','Realidad extendida'],['IRIS','Fotografía'],['Codex','Desarrollo'],['CORTE','Control de calidad'],['Foco','Relevo Claude']]:[]]
+ if(lead)people.push([lead,'Jefatura de proyecto'])
+ const key=uid()
+ const project={demo,idea:demo?'Crear un cortometraje de ficción que explore la memoria a través de la luz y el sonido.':idea,lead:demo?3:lead?2:null,people:people.map(([name,role],i)=>i===1?{identity:TOMMY.identity,messages:[],draft:''}:({name,role:demo&&i===3?'Jefatura de proyecto':role,engine:demo?(['','','claude','codex','claude','claude','codex','gemini','claude'][i]):engine,boss:i?(demo&&i!==3&&i!==5?'3':'1'):'',status:'Activo',messages:[],draft:''})),jobs:[],review:''}
+ if(template){
+  installTeam(project,key,template)
+  project.projectOnly=true
+ }
+ write(key,project)
+ catalog.push({key,name});write('list',catalog);load(key)
+ if(template)chat(-1)
+}
+function load(key){
+ roomIndex=null;searchTerm='';id=key;version=archiveRead(prefix+key);p=hydrate(version,key);current=primary(p);opened=false
+ projects.innerHTML=catalog.map(c=>'<option value="'+c.key+'">'+esc(c.name)+'</option>').join('')
+ projects.value=id;write('last',id);view(0)
+}
+projects.onchange=()=>{const keep=opened&&globalChat();load(projects.value);if(keep)chat(primary(p))}
+function save(){if(archiveRead(prefix+id)!==version){alert('Otra pestaña cambió el producto. Vuelve a abrirlo.');location.reload();throw Error('conflict')}for(const m of p.people[primary(p)].messages)m.projectId=id;write(id,p);version=storageJSON(p)}
+function field(title,key,value='',options=null,multi=false,optional=false){
+ return '<label>'+title+'<'+(options?'select':multi?'textarea rows="3"':'input maxlength="90" value="'+esc(value)+'"')+' name="'+key+'" '+(optional?'':'required')+'>'+(options?options.map(([v,t])=>'<option value="'+esc(v)+'" '+(String(v)===String(value)?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select>':multi?esc(value)+'</textarea>':'')+'</label>'
+}
+function edit(title,fields,done){
+ form.innerHTML='<h2>'+esc(title)+'</h2>'+fields+'<div class="row"><button type="button" onclick="modal.close()">Cancelar</button><button class="primary grow">Guardar</button></div>'
+ form.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(form));for(let k in d){d[k]=d[k].trim();if(!d[k]&&form.elements[k].required)return alert('Completa los campos obligatorios.')}if(done(d)!==false)modal.close()}
+ modal.showModal()
+}
+const present=(i,q=p)=>!!q.people[i]&&!q.people[i].retired
+const members=(q=p)=>q.people.flatMap((a,i)=>present(i,q)?[[i,a.name+' · '+a.role]]:[])
+const opts=a=>a.map(v=>[v,v])
+const profileKey='profile:sala:tommy'
+function settings(i){
+ const a=p.people[i]
+ const cfg=i===primary(p)?JSON.parse(archiveRead(prefix+profileKey)||'{}'):p.profiles?.[a.memberId]||{}
+ const skill=library().find(s=>s.key===cfg.skillId)
+ return {...cfg,engine:cfg.engine||a.engine||(i===primary(p)&&linked?'BOOT_PROVIDER':'claude'),custom:cfg.skills||[],skills:[...(cfg.skills||[]),...(skill?[skill]:[])]}
+}
+function profileFile(name,body){
+ const a=document.createElement('a')
+ a.download=name
+ a.href=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function person(i,boss){
+ if(i!=null&&!present(i))return
+ modal.close()
+ const global=i===primary(p),a=p.people[i]||{boss:String(boss??p.lead??primary(p))}
+ const original=archiveRead(prefix+profileKey)
+ const cfg=i==null?{engine:'codex'}:settings(i)
+
+ const scope=global?'Global · Tommy Tomato · todos los proyectos':projectName()+' · '+(a.name||'Nuevo perfil')
+ let appearance=castFor(i??p.people.length)
+ const info='<button id="chooseCharacter" type="button"><i class="avatar">'+castArt(appearance)+'</i><span class="grow">Personalizar imagen<small>'+esc(scope)+'</small></span>'+icon('pen',17)+'</button>'
+ const identity=(global?'':field('Nombre','name',a.name))+field('Función','role',cfg.role||a.role)
+ const manager=global||i===0?'':i!=null&&i===p.lead?'<small>Jefatura del proyecto · Reporta a Tommy Tomato</small>'+field('Estado del rol','status',a.status,opts(['Activo','En pausa','Desconectado'])):field('Reporta a','boss',a.boss??'',[['none','Sin responsable'],...members().filter(([j])=>canReport(i,j))])+field('Estado del rol','status',a.status,opts(['Activo','En pausa','Desconectado']))
+ const globalGuard=global?'<label class="check"><input type="checkbox" id="allProjects" required> Aplicar este perfil global a todos los proyectos</label>':''
+ const more='<div class="row"><strong class="grow">Skills propias</strong><button type="button" class="roster" id="addSkill">＋ Añadir skill</button></div><small>En los encargos se incluyen todas. En las consultas tú eliges.</small><div id="skills"></div><details id="previewProfile"><summary>Vista previa y exportación del perfil</summary><pre></pre><button type="button" id="exportProfile">Descargar perfil.md</button></details>'
+ edit(i==null?(boss==null?'Añadir perfil':'Añadir subordinado de '+p.people[boss].name):global?'Editar perfil global':'Editar perfil',info+'<div class="fields">'+identity+'</div>'+(i===0?'':engineFields(cfg))+field('Personalidad, estilo e instrucciones','styleText',cfg.style||'',null,true,true)+'<div class="fields">'+manager+'</div>'+more+globalGuard,d=>{
+  const skills=readSkills()
+  if(skills.some(s=>!s.name||!s.body.trim())||new Set(skills.map(s=>s.name.toLowerCase())).size!==skills.length){alert('Completa cada procedimiento con un nombre único y su contenido.');return false}
+  const next={style:d.styleText,skills,engine:d.engine||'claude',model:d.model||'',skillId:d.skillId||''}
+  if(next.model&&!/^[a-zA-Z0-9][a-zA-Z0-9._:-]*$/.test(next.model)){alert('Usa un identificador de modelo válido.');return false}
+  delete d.engine;delete d.model;delete d.skillId
+  if(global){
+   if(archiveRead(prefix+profileKey)!==original){alert('El perfil global cambió. Recarga antes de guardar.');return false}
+   write(profileKey,{...next,role:d.role,appearance})
+  }else{
+   d.appearance=appearance
+   delete d.styleText
+   if(d.boss==='none')d.boss=''
+   if(d.boss&& !canReport(i,+d.boss)){alert('Elige un responsable válido.');return false}
+   if(i==null){i=p.people.length;p.people.push({...d,memberId:id+':'+i,messages:[],draft:''})}
+   else Object.assign(a,d)
+   ;(p.profiles??={})[p.people[i].memberId]=next
+   save()
+  }
+  view()
+  if(chart.open){
+   chartTab='team';chartFocus=i;chartUndo=null
+   chartNotice='Perfil guardado.'
+   paintChart()
+  }
+ })
+ $('#chooseCharacter').onclick=()=>characterEditor(global?TOMMY.name:form.elements.namedItem('name')?.value,appearance,global?1:i??p.people.length,global,v=>{
+  appearance=v
+  $('#chooseCharacter .avatar').innerHTML=castArt(v)
+ },true)
+ if(i!==0)wireModels();form.elements.styleText.maxLength=1800
+ const readSkills=()=>Array.from($('#skills').children,el=>({key:el.dataset.key,name:el.querySelector('input').value.trim(),body:el.querySelector('textarea').value}))
+ function add(skill){
+  const el=document.createElement('details')
+  el.dataset.key=skill?.key||uid()
+  el.innerHTML='<summary></summary><label>Nombre de la skill<input maxlength="70" required></label><label>Procedimiento en Markdown<textarea rows="4" maxlength="4000" required spellcheck="false"></textarea></label><div class="row"><button type="button">Descargar SKILL.md</button><button type="button">Quitar</button></div>'
+  const name=el.querySelector('input'),body=el.querySelector('textarea')
+  name.value=skill?.name||'';body.value=skill?.body||''
+  name.oninput=()=>el.querySelector('summary').textContent=name.value||'Nueva skill'
+  name.oninput()
+  el.querySelector('button').onclick=()=>profileFile('SKILL.md','# '+name.value+'\n\n'+body.value)
+  el.querySelector('button:last-child').onclick=()=>{el.remove();refresh()}
+  el.open=!skill
+  $('#skills').append(el)
+  if(!skill)name.focus()
+ }
+ function refresh(){
+  const fields=form.elements
+  const text='# '+(global?TOMMY.name:fields.namedItem('name').value)+'\n\n## Función\n'+fields.role.value+'\n\n## Estilo e instrucciones\n'+fields.styleText.value+'\n\n## Skills\n'+readSkills().map(s=>'- '+s.name).join('\n')
+  $('#previewProfile pre').textContent=text
+  $('#exportProfile').onclick=()=>profileFile('perfil.md',text)
+ }
+ for(const skill of cfg.custom||[])add(skill)
+ $('#addSkill').onclick=()=>{add();refresh()}
+ form.addEventListener('input',refresh)
+ modal.addEventListener('close',function cleanup(){if(!modal.open||!$('#skills')){form.removeEventListener('input',refresh);modal.removeEventListener('close',cleanup)}})
+ refresh()
+}
+function contextOptions(cfg,a){
+ const choice=(key,text,checked=false)=>'<label class="check"><input class="context" type="checkbox" id="'+key+'" '+(checked?'checked':'')+'> '+esc(text)+'</label>'
+ return choice('roleOpt','Función · '+(cfg.role||a.role),true)+(cfg.style?choice('styleOpt','Estilo e instrucciones'):'')+(cfg.skills||[]).map((s,k)=>choice('skillOpt'+k,'Skill · '+s.name)).join('')
+}
+function phase(s){return s==='En curso'?'Prioritario':s}
+function job(i){
+ if(p.jobs[i]&&!present(p.jobs[i].owner)){
+  const j=p.jobs[i]
+  return sheet('Encargo histórico','<h3>'+esc(j.title)+'</h3><p>'+nameOf(j.owner)+' · '+esc(phase(j.state))+'</p><pre>'+esc([j.progress,j.change,j.proof,j.block,j.why].filter(Boolean).join('\n'))+'</pre>')
+ }
+ const a=p.jobs[i]||{owner:current<0?primary(p):current}
+ const route=i==null&&globalChat()&&!running
+ let dest=id,store=p,snapshot=version
+ const destination=route?field('Proyecto de este encargo','destination',id,catalog.map(c=>[c.key,c.name])):'<p>Proyecto · '+esc(projectName())+'</p>'
+ edit('Encargo manual','<small>Guardar registra la tarea. Para enviarla al agente, usa Ejecutar en el chat del responsable.</small>'+destination+field('Objetivo','title',a.title)+field('Responsable','owner',a.owner,members())+field('Fase manual','state',a.state,states.map(v=>[v,phase(v)]))+field('Último avance público','progress',a.progress,null,true,true)+field('Cambio verificable','change',a.change,null,true,true)+field('Evidencia','proof',a.proof,null,true,true)+field('Bloqueo','block',a.block,null,false,true)+field('Recomendación sobre el rol','decision',a.decision,opts(choices))+field('Motivo','why',a.why,null,false,true),d=>{
+ let error=d.state==='En curso'&&store.jobs.some((x,j)=>i!==j&&x.state===d.state)?'Ya hay un encargo prioritario.':d.state==='Hecho'&&(!d.change||!d.proof)?'Indica el cambio y su evidencia.':d.state==='Bloqueado'&&!d.block?'Indica el bloqueo.':d.decision!==choices[0]&&(!d.why||!d.proof)?'Justifica la recomendación con evidencia.':''
+ if(error){alert(error);return false}
+ if((route&&dest!==d.destination)||!present(d.owner,store)||archiveRead(prefix+dest)!==snapshot){alert('El proyecto cambió. Vuelve a abrir el encargo.');return false}
+ delete d.destination
+ Object.assign(d,{projectId:dest,viaTommy:a.viaTommy||route,at:Date.now()})
+ if(i==null)store.jobs.push(d);else store.jobs[i]=d
+ if(dest===id)save();else{write(dest,store);load(dest)}
+ chat(+d.owner)})
+ if(route)form.elements.destination.onchange=e=>{
+  dest=e.target.value;snapshot=archiveRead(prefix+dest)
+  store=dest===id?p:hydrate(snapshot,dest)
+  const owner=form.elements.owner
+  owner.replaceChildren(...members(store).map(([k,label])=>new Option(label,k)))
+  owner.value=primary(store)
+ }
+}
+
+function chat(i){modal.close();if(chart.open)chart.close();roomIndex=null;current=i;opened=true;view(0)}
+function logMessage(body,external=false){
+ const a=p.people[current];a.messages.push({body,external,at:Date.now(),time:new Date().toLocaleString('es-ES')});if(!external)a.draft='';save();view(0);$('#draft').focus()
+}
+let running=null,answered=false
+const stamp=()=>new Date().toLocaleString('es-ES')
+const nameOf=i=>esc(p.people[i].name)
+const task=i=>'E'+(+i+1)+' · '+esc(p.jobs[i].title)
+const jobField=()=>field('Encargo','job','',p.jobs.map((j,i)=>[i,'E'+(i+1)+' · '+j.title]))
+const go=i=>'<button onclick="chat('+i+')">'+nameOf(i)+'</button>'
+const revision=i=>p.people[i].orders?.length||0
+const latest=i=>p.people[i].orders?.at(-1)
+const outdated=(m,i)=>m.provider&&(m.stale||(m.ref!=null&&outdated(p.channel[m.ref],p.channel[m.ref].from))||(m.rev||0)!==revision(i))
+function change(i,k=null,action='Cambiar rumbo'){
+ if(!present(i))return alert('El perfil ya no pertenece al equipo.')
+ const d=p.votes[k]
+ const intro=d?'<p>'+task(d.job)+'</p><b>'+esc(d.idea)+'</b><p>'+esc(d.reason)+'</p>':''
+ const initial=d?(action==='Confirmar'?'Aplica esta decisión: ':action==='Rechazar'?'Descarta esta propuesta: ':'')+ (action==='Cambiar rumbo'?'':d.idea):''
+ edit(action+' · '+p.people[i].name, intro+field('Nueva directriz completa (máx. 600 caracteres)','order',initial,null,true)+'<small>Sustituye la anterior para este perfil. Se incluirá en su próxima consulta. No cancela una consulta en curso.</small>',v=>{
+  if(v.order.length>600){alert('Acorta la directriz a 600 caracteres.');return false}
+  const a=p.people[i],time=stamp()
+  ;(a.orders??=[]).push({body:v.order,time,k})
+  a.messages.push({at:Date.now(),body:v.order,order:revision(i),time})
+  if(d) (d.events??=[]).push({at:Date.now(),state:({'Confirmar':'Confirmada','Rechazar':'Rechazada','Cambiar rumbo':'Reorientada'})[action],time,order:v.order,rev:revision(i)})
+  save();view(tab)
+ })
+}
+function propose(ref=null){
+ if(!p.jobs.length)return job()
+ const src=p.channel[ref]
+ edit('Registrar propuesta',jobField()+field('Autor declarado','author',src?.from??current,members())+field('Perfil que recibirá la decisión','to',src?.to??current,members())+field('Propuesta','idea','',null,true)+field('Motivo breve','reason','',null,true),d=>{
+  p.votes.push({...d,at:Date.now(),time:stamp(),ref});save();chat(+d.to)
+ })
+ if(src)form.elements.job.value=src.job
+}
+function share(i=null,text=""){
+ if(!p.jobs.length){alert('Crea primero un encargo y vuelve a compartir.');return job()}
+ if(current>=0&&!present(current))return
+ const msg=p.people[current]?.messages[i]
+ if(msg&&outdated(msg,current))return
+ const origin=p.channel[msg?.ref]
+ edit('Compartir en Sala',jobField()+(msg?'<b>'+nameOf(current)+' · '+providerName(msg)+'</b><pre>'+esc(msg.body)+'</pre>':field('Emisor declarado','from',text?0:current,members())+field('Texto manual','body',text,null,true))+field('Destinatario','to',origin?.from??(current===1?0:1),members())+'<small>Guardar publica en el canal local. Consultar al destinatario exige otra confirmación.</small>',d=>{
+  if(msg)Object.assign(d,{from:current,body:msg.body,rev:revision(current),engine:msg.engine,provider:true})
+  if(+d.from===+d.to){alert('Elige otro destinatario.');return false}
+  if(text)p.teamDraft="";p.channel.push({...d,at:Date.now(),time:stamp()});save();chat(-1)
+ })
+ if(origin)form.elements.job.value=origin.job
+}
+function bubble(m,i,label=''){return '<div class="bubble '+(m.external?'external':'')+'">'+messageHead(m.external?current:0,m.at)+label+esc(m.body)+'<small>'+esc(m.time)+(m.ref!=null?' · Equipo #'+(+m.ref+1):'')+' · '+(m.error?esc(m.error):m.order?'Pilar · Directriz v'+m.order:outdated(m,current)?'Respuesta anterior v'+(m.rev||0):m.provider?(m.body.startsWith('SIMULACIÓN ')?'Simulación':providerName(m))+' · v'+(m.rev||0):m.sent?'Consulta a '+providerName(m)+' · v'+(m.rev||0):m.external?'Externa · pegada a mano':'Pendiente de envío externo')+'</small>'+(!present(current)?'':m.provider&&!outdated(m,current)?'<button onclick="share('+i+')">Compartir</button>'+(linked?'<button onclick="rememberResponse('+i+')">Guardar en memoria</button>':''):m.external||m.sent||m.order?'':'<button onclick="handoff('+i+')">Intercambio manual ↗</button>')+'</div>'}
+function transfer(m,k){ const old=outdated(m,m.from)
+ return '<div class="card shared"><small>#'+(k+1)+' · '+task(m.job)+' · '+esc(m.time)+' · '+(m.provider?(m.body.startsWith('SIMULACIÓN ')?'Simulación':providerName(m))+(old?' · directriz anterior':''):'Registro manual')+'</small>'+go(m.from)+' → '+go(m.to)+'<pre>'+esc(m.body)+'</pre>'+(linked&&!old&&present(m.to)?'<button class="primary" onclick="consult('+k+')">Consultar a '+nameOf(m.to)+'</button>':'')+'<button onclick="propose('+k+')">Proponer decisión</button></div>'
+}
+function decision(d,k){ const events=d.events||[]
+ return '<div class="card vote"><div class="row"><small class="grow">'+task(d.job)+'</small><b class="badge">'+(events.at(-1)?.state||'Pendiente')+'</b></div><h3>'+esc(d.idea)+'</h3><p>'+esc(d.reason)+'</p><small>Propuesta manual · '+nameOf(d.author)+' → '+nameOf(d.to)+' · '+esc(d.time)+(d.ref!=null?' · Equipo #'+(+d.ref+1):'')+'</small>'+events.map(e=>'<div class="work"><small>Pilar · '+e.state+' · v'+e.rev+' · '+esc(e.time)+'</small>'+esc(e.order)+'</div>').join('')+'<div class="actions">'+['Confirmar','Rechazar','Cambiar rumbo'].map((t,j)=>'<button class="'+(!j?'primary':'')+'" onclick="change('+d.to+','+k+',this.textContent)">'+t+'</button>').join('')+'</div></div>'
+}
+function consult(ref=null){
+ if(running)return alert('Espera a que termine la consulta actual.')
+ const m=p.channel[ref],i=m?+m.to:current,a=p.people[i],rev=revision(i)
+ if(m&&outdated(m,m.from))return
+ const question=m?'Traspaso de '+p.people[m.from].name+'. Responde al contenido compartido:\n'+m.body:a.draft.trim()
+ if(!question||question.length>3000)return alert('Usa entre 1 y 3000 caracteres. Para un traspaso largo, prepara un resumen manual.')
+ if(active(i))return alert('Ya hay una tarea en curso para este agente.')
+ const previous=a.messages.filter(x=>x.provider&&!outdated(x,i)).at(-1)
+ const cfg=settings(i),engine=cfg.engine,label=brands[engine]
+ if(a.status!=='Activo'||i===0)return alert('Elige un agente activo.')
+ const data={role:a.role,history:[],question};
+ if(engine!=='claude')data.engine=engine
+ if(cfg.model)data.model=cfg.model
+ if(i===primary(p))data.project=projectName()
+ if(rev)data.directive='v'+rev+' · '+latest(i).body
+ form.innerHTML='<h2>Consultar a '+nameOf(i)+'</h2><p>'+label+' · '+esc(cfg.model||'Modelo predeterminado')+' · Puede consumir cuota.</p>'+contextOptions(cfg,a)+(previous?'<label style="display:block"><input type="checkbox" id="include"> Incluir el último intercambio de esta versión</label>':'')+'<pre class="work" style="max-height:36vh;overflow:auto"></pre>'+consent(i)+'<button type="button" onclick="modal.close()">Cancelar</button><button class="primary">Enviar a '+label+'</button>'
+ if(p.studio){
+  form.querySelector('pre').insertAdjacentHTML('beforebegin','<div id="askMedia"></div>')
+  memoryGallery($('#askMedia'),p.studio,true)
+ }
+ const quickMemory=quickRecall(i,data)
+ const preview=()=>{
+  data.role=$('#roleOpt').checked?(cfg.role||a.role):'Asistente'
+  if($('#styleOpt')?.checked)data.style=cfg.style;else delete data.style
+  const selected=(cfg.skills||[]).filter((s,k)=>$('#skillOpt'+k).checked).map(({name,body})=>({name,body}))
+  if(selected.length)data.skills=selected;else delete data.skills
+  $('form pre').textContent=JSON.stringify(data,null,2)
+ }
+ for(const option of form.querySelectorAll('.context'))option.onchange=preview
+ preview()
+ if(previous)$('#include').onchange=e=>{data.history=e.target.checked?[previous.question.slice(0,800),previous.body.slice(0,800)]:[];preview()}
+ quickMemory(preview)
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  if(running||$('#quickMemory')?.disabled)return
+  preview()
+  const tracking={project:id,agent:i,key:uid()},query={...data,tracking}
+  const refs=[...form.querySelectorAll('.attachReference:checked')].map(e=>+e.value)
+  if(refs.length>5)return alert('Elige hasta cinco referencias por consulta.')
+  if(refs.length)query.projectRefs=refs
+  if(new Blob([JSON.stringify(query)]).size>32000){alert('El contenido supera 32 KB. Selecciona menos elementos.');return}
+  const event=startEvent(i)
+  const sent={body:question,sent:true,engine,spendKey:tracking.key,at:Date.now(),time:stamp(),rev,ref}
+  a.messages.push(sent)
+  const draft=a.draft
+  if(!m)a.draft=''
+  running={i,rev}
+  projects.disabled=$('header button').disabled=true
+  modal.close();save();chat(i)
+  let error
+  try{
+   await syncSpendHistory(id,p)
+   const result=await request('/ask',query)
+   if(!result.answer)error='Recarga la página y comprueba el servidor.'
+   else{
+    answered=result.answer.startsWith("SIMULACIÓN")?"test":true
+    a.messages.push({body:result.answer,external:true,provider:true,engine,usage:result.usage,spendKey:tracking.key,model:cfg.model||'',question,at:Date.now(),time:stamp(),rev,ref,stale:!!(m&&outdated(m,m.from))})
+   }
+  }catch(err){error=err.status?err.message:'No se pudo confirmar la respuesta. Revisa el servidor.'}
+  if(error){sent.error=error;if(!m&&!a.draft)a.draft=draft}
+  finishEvent(event,error,a.messages.at(-1)?.body)
+  running=null
+  projects.disabled=$('header button').disabled=false
+  save();view(tab);refreshSpend()
+  if(error&&!modal.open){form.innerHTML='<small>'+esc(error)+'</small><button type="button" onclick="modal.close()">Cerrar</button>';modal.showModal()}
+ }
+ modal.showModal()
+}
+function handoff(i){
+ if(!present(current))return
+ const a=p.people[current],question=a.messages[i].body
+ edit('Intercambio manual','<small>Destino externo a tu elección. Copia solo si quieres compartirlo. La app no envía datos.</small><label>Texto para copiar<textarea readonly rows="6"></textarea></label>'+field('Respuesta externa para el historial','answer','',null,true),d=>logMessage(d.answer,true))
+ $('textarea[readonly]').value='Función: '+a.role+'\n'+question
+}
+const rules='Valora cambios comprobables y bloqueos, sin puntuar el volumen de mensajes. Mantén funciones con impacto demostrado, fusiona si duplican trabajo y activa las puntuales solo cuando hagan falta. Indica qué capacidad falta y cita los encargos.'
+function report(){
+ const safe=s=>String(s||'—').replace(/[\x00-\x1f\x7f\u2028\u2029]/g,' ').replace(/[^\p{L}\p{M}\p{N} ]/gu,c=>'&#'+c.codePointAt(0)+';')
+ return '# '+safe(catalog.find(c=>c.key===id).name)+' · '+new Date().toLocaleDateString('es-ES')+'\n\nCoordinación local · '+safe(p.people[primary(p)].name)+' · Registro manual sin valoración automática\n\n'+rules+'\n\n## Balance y roles que faltan\n\n'+safe(p.review)+'\n\n'+(p.jobs.map((j,i)=>'## E'+(i+1)+' · '+safe(j.title)+'\n\n'+['Responsable: '+safe(p.people[j.owner].name)+' · '+safe(p.people[j.owner].role),'Estado: '+phase(j.state),'Cambio: '+safe(j.change),'Evidencia: '+safe(j.proof),'Bloqueo: '+safe(j.block),'Rol: '+j.decision+' · '+safe(j.why)].map(s=>'- '+s).join('\n')).join('\n\n')||'Sin encargos.')
+}
+function download(){
+ const link=document.createElement('a');link.download='informe-sala.md';link.href=URL.createObjectURL(new Blob([report()],{type:'text/markdown;charset=utf-8'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+function review(){edit('Evaluación manual',rules+field('Qué funciona, qué sobra y qué falta','review',p.review,null,true,true),d=>{p.review=d.review;save();view(3)})}
+function menu(){
+ form.innerHTML='<h3>Acciones del chat</h3>'+[
+ ['Nueva tarea','newTask()'],['＋ Encargo','job()'],['Consumo de tokens','consumption()'],['Detalles del proyecto','projectDetails()'],['Carpeta y permisos','workspaceEditor(current)'],['Proponer decisión','propose()'],
+ ...(current>=0&&present(current)?[['Cambiar rumbo','change(current)'],...[]]:[]),
+ ['Añadir perfil','person()'],['Ver equipo','structure()'],['Editar AGENTS.md','markdownEditor()'],['Editar balance','review()'],['Exportar Markdown','download()'],['Cerrar','']
+ ].map(([title,fn])=>'<button type="button" class="work" onclick="modal.close();'+fn+'">'+title+'</button>').join('')
+ modal.showModal()
+}
+const projectName=()=>catalog.find(c=>c.key===id).name
+function parentOf(i){
+ const v=p.people[i]?.boss
+ return present(i)&&/^(0|[1-9]\d*)$/.test(String(v))&&present(+v)?+v:null
+}
+function relations(){
+ const children=p.people.map(()=>[]),roots=[],rows=[],seen=new Set()
+ p.people.forEach((a,i)=>{
+  if(!present(i))return
+  const parent=parentOf(i)
+  if(parent===null)roots.push(i)
+  else children[parent].push(i)
+ })
+ function walk(root,cycle){
+  const stack=[[root,0]]
+  while(stack.length){
+   const [i,level]=stack.pop()
+   if(seen.has(i))continue
+   seen.add(i)
+   const a=p.people[i],parent=parentOf(i)
+   let label=parent===null?(a.boss==null||a.boss===''?'Sin responsable':'Responsable no encontrado'):'Reporta a '+p.people[parent].name
+   if(cycle&&level===0)label+=' · Revisar ciclo'
+   rows.push({i,level,label})
+   for(let j=children[i].length-1;j>=0;j--)stack.push([children[i][j],level+1])
+  }
+ }
+ roots.forEach(i=>walk(i,false))
+ p.people.forEach((_,i)=>{
+  if(!present(i)||seen.has(i))return
+  const chain=new Set()
+  while(!chain.has(i)){chain.add(i);i=parentOf(i)}
+  walk(i,true)
+ })
+ return rows
+}
+function exportTeam(){
+ const safe=v=>String(v).replace(/[\r\n\t]/g,' ').replace(/[^\p{L}\p{M}\p{N} ]/gu,c=>'&#'+c.codePointAt(0)+';')
+ const body='# Equipo · '+safe(projectName())+'\n\n'+relations().map(({i,level,label})=>'    '.repeat(Math.min(8,level))+'- **'+safe(p.people[i].name)+'** · '+safe(p.people[i].role)+' · '+safe(label)).join('\n')
+ const link=document.createElement('a')
+ link.download='equipo.md'
+ link.href=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}))
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+function timeline(team,a){
+ const events=[]
+ function push(m,html){
+  const parts=m.time?.match(/\d+/g)||[]
+  const [d,b,y,h,min,sec]=parts.map(Number)
+  events.push({at:m.at||new Date(y,b-1,d,h,min,sec).getTime()||0,html})
+ }
+ extraTimeline(push);if(roomIndex!==null)return events.sort((a,b)=>a.at-b.at).map(e=>e.html).join('');if(team)p.updates.forEach(u=>push(u,updateCard(u)))
+ else if(globalChat())globalMessages(push)
+ else a.messages.forEach((m,i)=>push(m,bubble(m,i)))
+ p.channel.forEach((m,k)=>{if(team||+m.to===current||+m.from===current)push(m,(globalChat()?badge(catalog.find(c=>c.key===id)):"")+transfer(m,k))})
+ p.votes.forEach((d,k)=>{if(team||+d.to===current||+d.author===current)push(d.events?.at(-1)||d,(globalChat()?badge(catalog.find(c=>c.key===id)):"")+decision(d,k))})
+ return events.sort((a,b)=>a.at-b.at).map(e=>e.html).join('')
+}
+</script><script src="panel.js"></script><script src="carpeta.js"></script><script src="encargos.js"></script><script src="organigrama.js"></script><script src="plantillas.js"></script><script src="procesos.js"></script><script src="memoria.js"></script><script src="consumo.js"></script><script src="personajes.js"></script><script src="produccion.js"></script><script src="iniciativas.js"></script><script src="seguimiento.js"></script><script>
+if(catalog.length)load(JSON.parse(archiveRead(prefix+'last'))||catalog[0].key);else create('Plano · ejemplo',true)
+function openLinkedPlan(){
+ const match=/^#encargo=([a-f0-9-]{36})$/.exec(location.hash)
+ if(match&&filmJobs.some(job=>job.id===match[1]))filmOpen(match[1])
+}
+poll();pollSpend();if(linked){
+ filmRefresh().then(openLinkedPlan).catch(()=>{})
+ window.addEventListener('hashchange',openLinkedPlan)
+}
+</script><style>
+#editor{width:min(760px,95vw);padding:22px;max-height:94dvh}
+#editor .row{flex-wrap:wrap;margin:8px 0}
+#editor button{background:#edf3f0;font-size:14px}
+#editor .primary{color:white;background:#087565}
+#editor button:disabled{opacity:.5;cursor:default}
+#editor textarea{width:100%;height:38dvh;resize:vertical;line-height:1.6;font-family:ui-monospace,monospace;background:#fbfcfa}
+#feedback{color:#135d51;font-weight:550;margin:12px 0}
+#editor h2{margin:0}
+</style>
+<dialog id="editor" aria-labelledby="editTitle">
+<div class="row"><h2 class="grow" id="editTitle">Editar AGENTS.md</h2><button id="finish">Cerrar</button></div>
+<strong id="proj"></strong>
+<div class="row"><span id="folder" class="grow"></span><button id="pick">Elegir carpeta</button><button id="refresh">Recargar archivo</button><button id="detach">Desvincular</button></div>
+<small>Elige como raíz la carpeta del repositorio. AGENTS.md es opcional y contiene instrucciones comunes. Sala no lo ejecuta, no lo envía a los proveedores ni determina el organigrama con él.</small>
+<p id="feedback" role="status"></p>
+<textarea aria-label="Markdown" id="markdown" spellcheck="false" autocomplete="off" placeholder="Escribe aquí tu borrador…"></textarea>
+<div class="row"><button id="copyDraft">Copiar</button><button id="downloadDraft">Descargar borrador</button><span class="grow"></span><button class="primary" id="commit">Guardar cambios</button></div>
+</dialog>
+<script>
+const mdDialog=$('#editor'),md=$('#markdown'),filename='AGENTS.md'
+const linkCache=new Map()
+let dbPromise
+function linkStore(){
+ if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
+  const request=indexedDB.open('sala-folders',1)
+  request.onupgradeneeded=()=>request.result.createObjectStore('links')
+  request.onsuccess=()=>resolve(request.result)
+  request.onerror=reject
+ })
+ return dbPromise
+}
+async function links(op,key,handle){
+ const db=await linkStore()
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('links',op==='get'?'readonly':'readwrite')
+  const store=tx.objectStore('links')
+  const request=op==='get'?store.get(key):op==='put'?store.put(handle,key):store.delete(key)
+  tx.oncomplete=()=>resolve(request.result)
+  tx.onabort=reject
+ })
+}
+async function snapshot(folder){
+ let handle
+ try{handle=await folder.getFileHandle(filename)}
+ catch(e){if(e.name==='NotFoundError')return null;throw e}
+ const file=await handle.getFile()
+ if(file.size>2097152)throw new RangeError()
+ const raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer())
+ return {handle,raw,time:file.lastModified}
+}
+function markdownEditor(){
+ const project=id,api=typeof window.showDirectoryPicker==='function'
+ let folder=null,base,dirty=false,blocked=false,busy=false,persistent=true
+ let changed='Borrador sin guardar.'
+ const report=text=>$('#feedback').textContent=text
+ const message=text=>report(text+(folder&&!persistent?' Vínculo temporal en esta pestaña.':''))
+ function render(){
+  $('#folder').textContent='Raíz del repo · '+(folder?.name||'Sin vincular')
+  $('#pick').hidden=!api||!!folder
+  $('#detach').hidden=$('#refresh').hidden=!folder
+  $('#commit').hidden=!folder||base===undefined
+  $('#commit').textContent=base===null?'Crear AGENTS.md':'Guardar cambios'
+  md.readOnly=busy
+  for(const button of mdDialog.querySelectorAll('button'))button.disabled=busy
+  $('#commit').disabled=busy||blocked||(!dirty&&base!==null)
+  $('#refresh').textContent=base===undefined?'Autorizar lectura':'Recargar archivo'
+ }
+ async function run(fn){
+  if(busy||id!==project)return
+  busy=true;render()
+  try{await fn()}
+  catch(e){
+   if(e.name==='AbortError')message('Acción cancelada. El texto se conserva.')
+   else if(e.name==='NotAllowedError'||e.name==='SecurityError')message('Sin permiso. El texto se conserva. Puedes copiarlo o volver a autorizar.')
+   else if(e instanceof RangeError)message('Archivo demasiado grande. Límite de 2 MiB.')
+   else message('No se pudo completar la operación. Comprueba el archivo UTF-8 y los permisos. Copia el borrador antes de recargar.')
+  }finally{busy=false;render()}
+ }
+ async function permission(mode){
+  if(await folder.requestPermission({mode})!=='granted')throw new DOMException('','NotAllowedError')
+ }
+ function display(file){
+  base=file;dirty=blocked=false
+  md.value=file?.raw.replace(/^\uFEFF/,'')||''
+  message(file?'Archivo abierto · UTF-8':'AGENTS.md no existe. Borrador local hasta pulsar Crear.')
+ }
+ function bytes(){
+  const raw=base?.raw||'', endings=raw.match(/\r\n|\r|\n/g)||[]
+  let i=0
+  return (raw.startsWith('\uFEFF')?'\uFEFF':'')+md.value.replace(/\n/g,()=>endings[i++]||endings[0]||'\n')
+ }
+ function discard(){return !dirty||confirm('¿Descartar el borrador sin guardar? Puedes cancelar y copiarlo antes.')}
+ function conflict(){
+  blocked=true
+  message('Conflicto · El archivo o vínculo cambió. Copia el borrador antes de recargar o volver a vincular.')
+ }
+ async function stillLinked(){
+  if(!persistent)return linkCache.get(project)===folder
+  const current=await links('get',project)
+  return !!current&&await current.isSameEntry(folder)
+ }
+ async function same(expected){
+  const now=await snapshot(folder)
+  return expected===null?now===null:!!now&&now.raw===expected.raw&&now.time===expected.time&&await now.handle.isSameEntry(expected.handle)
+ }
+ async function write(){
+  const data=bytes()
+  if(new Blob([data]).size>2097152)throw new RangeError()
+  if(!await stillLinked()||!await same(base))return conflict()
+  let expected=base
+  if(!expected){
+   await folder.getFileHandle(filename,{create:true})
+   expected=await snapshot(folder)
+   if(!expected||expected.raw!=='')return conflict()
+  }
+  const stream=await expected.handle.createWritable({mode:'exclusive'})
+  try{
+   await stream.write(data)
+   if(!await stillLinked()||!await same(expected)){await stream.abort();return conflict()}
+   await stream.close()
+  }catch(e){try{await stream.abort()}catch{}throw e}
+  const result=await snapshot(folder)
+  if(!result||result.raw!==data)return conflict()
+  display(result);message('AGENTS.md guardado y comprobado.')
+ }
+ $('#proj').textContent='Proyecto · '+projectName()
+ md.value=''
+ md.oninput=()=>{dirty=true;if(!blocked)message(changed);render()}
+ mdDialog.oncancel=e=>{if(busy||!discard())e.preventDefault()}
+ $('#finish').onclick=()=>{if(discard())mdDialog.close()}
+ const warn=e=>{if(dirty||busy){e.preventDefault();e.returnValue=''}}
+ addEventListener('beforeunload',warn)
+ mdDialog.onclose=()=>{if(!mdDialog.open){removeEventListener('beforeunload',warn);md.value=''}}
+ $('#pick').onclick=()=>run(async()=>{
+  if(!discard())return
+  const chosen=await window.showDirectoryPicker({mode:'read'})
+  for(const entry of JSON.parse(archiveRead(prefix+'list')||'[]')){
+   if(entry.key===project)continue
+   let other=linkCache.get(entry.key)
+   if(!other)try{other=await links('get',entry.key)}catch{}
+   if(other&&await chosen.isSameEntry(other)){report('La carpeta ya está vinculada a otro proyecto. Elige otra.');return}
+  }
+  const file=await snapshot(chosen)
+  try{await links('put',project,chosen);persistent=true}
+  catch{persistent=false;linkCache.set(project,chosen)}
+  folder=chosen;display(file)
+ })
+ $('#refresh').onclick=()=>run(async()=>{
+  if(!discard())return
+  await permission('read')
+  if(!await stillLinked())return conflict()
+  display(await snapshot(folder))
+ })
+ $('#detach').onclick=()=>run(async()=>{
+  if(!discard())return
+  if(persistent)await links('delete',project)
+  linkCache.delete(project);folder=null;base=undefined;md.value='';dirty=blocked=false
+  report('Carpeta desvinculada. Los archivos siguen en su sitio.')
+ })
+ $('#commit').onclick=()=>run(async()=>{
+  await permission('readwrite')
+  if(navigator.locks)await navigator.locks.request('sala-file-write',write)
+  else await write()
+ })
+ $('#copyDraft').onclick=()=>run(async()=>{
+  try{await navigator.clipboard.writeText(md.value);report('Copiado. El archivo no ha cambiado.')}
+  catch{md.select();report('Texto seleccionado. Pulsa ⌘C o Ctrl+C para copiar.')}
+ })
+ $('#downloadDraft').onclick=()=>{
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([bytes()],{type:'text/markdown;charset=utf-8'}))
+  link.download='AGENTS-borrador.md';link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+ }
+ mdDialog.showModal()
+ run(async()=>{
+  if(!api){changed='Solo borrador local. Este navegador no permite actualizar la carpeta.';report(changed);return}
+  report('Elige la carpeta raíz del proyecto o prepara un borrador local.')
+  if(linkCache.has(project)){persistent=false;folder=linkCache.get(project)}
+  else try{folder=await links('get',project)}catch{persistent=false}
+  if(folder){
+   if(await folder.queryPermission({mode:'read'})==='granted')display(await snapshot(folder))
+   else message('Autoriza la lectura para abrir AGENTS.md.')
+  }
+ })
+}
+</script>
+</html>

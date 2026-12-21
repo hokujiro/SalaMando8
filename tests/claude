@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+import os,sys,json,time
+args=sys.argv[1:]
+for flag in ['--safe-mode','--strict-mcp-config','--disable-slash-commands','--no-session-persistence']:
+    assert flag in args
+for k,v in [('--tools',''),('--disallowedTools','*'),('--max-turns','1'),('--setting-sources','')]:
+    assert args[args.index(k)+1]==v
+assert not os.listdir('.') and 'ANTHROPIC_API_KEY' not in os.environ
+d=json.load(sys.stdin)
+assert set(d)-{"directive","project","style","skills"}=={'role','question','history'}
+if d['question']=='perfil':
+    assert d=={'role':'Fotografía de retrato','question':'perfil','history':[],'style':'Clara y precisa','skills':[{'name':'Revisar luz','body':'Describe la dirección y la dureza de la luz.'}]}
+    time.sleep(1)
+if d['question']=='lenta':
+    time.sleep(3)
+if d['question']=='verifica':
+    assert d['directive']=='v2 · Cámara fija sin zoom' and d['history']==[]
+if d['question'].startswith('Traspaso'):
+    assert 'SIMULACIÓN Fotografía' in d['question']
+if d['question']=='fallo':
+    sys.exit(2)
+answer='SIMULACIÓN '+d['role']+' '+str(len(d['history']))
+if d['question'].startswith('Compara un travelling'):
+    answer='SIMULACIÓN Fotografía · ¿Cámara fija o travelling suave para abrir la escena?'
+if d['question'].startswith('Traspaso'):
+    answer='SIMULACIÓN Realidad extendida · Propongo cámara fija mientras haya subtítulos.'
+print(json.dumps(dict(type='result',is_error=False,result=answer)))
